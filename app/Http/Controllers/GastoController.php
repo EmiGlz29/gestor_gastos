@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Http\Requests\StoreGastoRequest;
 use App\Http\Requests\UpdateGastoRequest;
 use App\Models\Categoria;
@@ -9,40 +10,29 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\View\View;
 
 class GastoController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request): View
     {
-        $gastos = request()->user()->gastos()
-        ->with('categoria:id,nombre')
-        ->latest('fecha')
-        ->latest('id')
-        ->get();
-        return Inertia::render('Gastos/Index', [
+        $gastos = $request->user()
+            ->gastos()->with('categorias:id,nombre')->latest('fecha')->latest('id')->get();
+
+        return view('gastos.ListarGasto', [
             'gastos' => $gastos,
+            'totalGastos' => $gastos->sum('monto'),
         ]);
     }
 
-    /**
-     * Formulario para un registro nuevo
-     */
-    public function create()
+    public function create(): View
     {
-        return Inertia::render('Gastos/Create', [
-            'categorias' => Categoria::OrderBy('nombre')->get(['nombre', 'id']),
+        return view('gastos.CrearGasto', [
+            'categorias' => Categoria::orderBy('nombre')->get(['id', 'nombre']),
         ]);
     }
 
-    /**
-     * Guardar un nuevo gasto.
-     */
-    public function store(Request $request)
+    public function store(StoreGastoRequest $request): RedirectResponse
     {
         $datos = $request->safe()->only([
             'fecha',
@@ -50,56 +40,45 @@ class GastoController extends Controller
             'forma_de_pago',
             'monto',
         ]);
-        
+
         if ($request->hasFile('imagen')) {
             $datos['imagen'] = $request->file('imagen')->store('gastos', 'public');
         }
 
-        // Al crear desde $request->user()->gastos(), user_id se asigna automáticamente
         $gasto = $request->user()->gastos()->create($datos);
-
-        // Guardar relación muchos a muchos en categoria_gasto
         $gasto->categorias()->sync($request->validated('categorias'));
 
         return redirect()
-            ->route('gastos.index')
-            ->with('success', 'Gasto registrado correctamente.');
+            ->route('gastos.index')->with('success', 'Gasto registrado correctamente.');
     }
 
-    /**
-     * Muestra la información de un gasto.
-     */
-    public function show(Gasto $gasto)
+    public function show(Gasto $gasto): View
     {
         Gate::authorize('view', $gasto);
+
         $gasto->load('categorias:id,nombre');
-        return Inertia::render('Gastos/Show', [
+
+        return view('gastos.DetallesGasto', [
             'gasto' => $gasto,
-            'imagenUrl' => $gasto->imagen ? Storage::url($gasto->imagen) : null,
+            'imagenUrl' => $gasto->imagen ? '/storage/' . $gasto->imagen : null,
         ]);
     }
 
-    /**
-     * Muestra el formulario para editar un gasto.
-     */
-    public function edit(Gasto $gasto)
+    public function edit(Gasto $gasto): View
     {
         Gate::authorize('update', $gasto);
 
         $gasto->load('categorias:id,nombre');
 
-        return Inertia::render('Gastos/Edit', [
+        return view('gastos.EditarGasto', [
             'gasto' => $gasto,
             'categorias' => Categoria::orderBy('nombre')->get(['id', 'nombre']),
-            'categoriasSeleccionadas' => $gasto->categorias->pluck('id'),
+            'categoriasSeleccionadas' => $gasto->categorias->pluck('id')->toArray(),
             'imagenUrl' => $gasto->imagen ? '/storage/' . $gasto->imagen : null,
         ]);
     }
 
-    /**
-     * Actualiza la información de un gasto existente en el almacenamiento.
-     */
-    public function update(Request $request, Gasto $gasto)
+    public function update(UpdateGastoRequest $request, Gasto $gasto): RedirectResponse
     {
         $datos = $request->safe()->only([
             'fecha',
@@ -120,14 +99,13 @@ class GastoController extends Controller
         $gasto->categorias()->sync($request->validated('categorias'));
 
         return redirect()
-            ->route('gastos.index')
-            ->with('success', 'Gasto actualizado correctamente.');
+            ->route('gastos.index')->with('success', 'Gasto actualizado correctamente.');
     }
 
     /**
-     * Elimina el gasto especificado del almacenamiento.
+     * Eliminar imagen física y realizar borrado lógico del gasto.
      */
-    public function destroy(Gasto $gasto)
+    public function destroy(Gasto $gasto): RedirectResponse
     {
         Gate::authorize('delete', $gasto);
 
@@ -139,7 +117,6 @@ class GastoController extends Controller
         $gasto->delete();
 
         return redirect()
-            ->route('gastos.index')
-            ->with('success', 'Gasto eliminado correctamente.');
+            ->route('gastos.index')->with('success', 'Gasto eliminado correctamente.');
     }
 }
