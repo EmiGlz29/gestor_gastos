@@ -27,9 +27,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Gasto::factory(15)
-            ->for($usuario)
-            ->create()
-            ->each(function (Gasto $gasto) use ($categorias) {
+            ->for($usuario)->create()->each(function (Gasto $gasto) use ($categorias) {
                 $idsAleatorios = $categorias->random(rand(1, 3))->pluck('id');
                 $gasto->categorias()->attach($idsAleatorios);
             });
