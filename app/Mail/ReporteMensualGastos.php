@@ -14,12 +14,20 @@ class ReporteMensualGastos extends Mailable
 {
     use Queueable, SerializesModels;
 
+    public $usuario;
+    public $gastos;
+    public $total;
+    public $mes;
+
     /**
      * Create a new message instance.
      */
-    public function __construct()
+    public function __construct($usuario, $gastos, $total, $mes)
     {
-        //
+        $this->usuario = $usuario;
+        $this->gastos = $gastos;
+        $this->total = $total;
+        $this->mes = $mes;
     }
 
     /**
@@ -28,7 +36,7 @@ class ReporteMensualGastos extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Reporte Mensual Gastos',
+            subject: 'Reporte Mensual Gastos -'. $this->mes 
         );
     }
 
@@ -38,7 +46,7 @@ class ReporteMensualGastos extends Mailable
     public function content(): Content
     {
         return new Content(
-            markdown: 'emails.reporte_mensual',
+            view: 'emails.reporte_mensual',
         );
     }
 

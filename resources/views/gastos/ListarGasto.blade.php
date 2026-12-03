@@ -5,10 +5,24 @@
 @section('contenido')
     <h1 class="text-2xl font-bold mb-2">Mis Gastos</h1>
     <p class="mb-4">Total gastado: <strong>${{ number_format($totalGastos, 2) }}</strong></p>
+    @if (session('mensaje'))
+        <div class="bg-green-100 text-green-800 p-3 rounded mb-4">
+            {{ session('mensaje') }}
+        </div>
+    @endif
 
-    <a href="{{ route('gastos.create') }}" class="inline-block bg-blue-600 text-white px-4 py-2 rounded mb-4">
-        Nuevo Gasto
-    </a>
+    <div class="flex gap-2 mb-4">
+        <a href="{{ route('gastos.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded">
+            Nuevo Gasto
+        </a>
+
+        <form action="{{ route('gastos.reporte') }}" method="POST">
+            @csrf
+            <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">
+                Enviar Reporte Mensual
+            </button>
+        </form>
+    </div>
 
     @if ($gastos->count() == 0)
         <p class="bg-white p-4 border rounded">No tienes gastos registrados todavía.</p>
