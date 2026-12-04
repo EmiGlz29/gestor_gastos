@@ -117,7 +117,7 @@
                     </svg>
                 </button>
                 <span class="text-sm font-medium text-gray-500 hidden sm:inline">
-                    Panel de Administración — Gestor de Gastos
+                    Gestor de Gastos
                 </span>
             </div>
 
@@ -197,5 +197,4 @@
         }
     </script>
 </body>
-
 </html>

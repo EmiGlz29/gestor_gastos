@@ -21,14 +21,11 @@ const esRutaActual = (ruta) => {
 
 <template>
     <div class="min-h-screen bg-[#F9FAFB] text-gray-800 flex" style="font-family: 'Outfit', sans-serif;">
-        <!-- Fondo oscuro en móvil al abrir sidebar -->
         <div v-if="sidebarAbierto" @click="sidebarAbierto = false" class="fixed inset-0 z-30 bg-gray-900/50 lg:hidden">
         </div>
 
-        <!-- SIDEBAR (Estilo TailAdmin) -->
         <aside :class="sidebarAbierto ? 'translate-x-0' : '-translate-x-full'"
             class="fixed inset-y-0 left-0 z-40 w-72 bg-white border-r border-gray-200 transition-transform duration-200 ease-in-out lg:static lg:translate-x-0 flex flex-col">
-            <!-- Logo del template -->
             <div class="h-16 px-6 flex items-center justify-between border-b border-gray-100">
                 <Link href="/gastos" class="flex items-center gap-3">
                     <img v-if="!logoError" src="/template/images/logo/logo.svg" alt="Logo" class="h-8 w-auto"
@@ -48,7 +45,6 @@ const esRutaActual = (ruta) => {
                 </button>
             </div>
 
-            <!-- Enlaces para operar el sistema -->
             <nav class="flex-1 px-4 py-6 space-y-6 overflow-y-auto">
                 <div>
                     <p class="px-3 mb-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
@@ -83,7 +79,7 @@ const esRutaActual = (ruta) => {
                     </ul>
                 </div>
 
-                <!-- Accesos de sesión en sidebar (respaldo visible) -->
+
                 <div>
                     <p class="px-3 mb-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
                         Cuenta
@@ -118,9 +114,9 @@ const esRutaActual = (ruta) => {
             </nav>
         </aside>
 
-        <!-- CONTENEDOR PRINCIPAL -->
+
         <div class="flex-1 flex flex-col min-w-0">
-            <!-- HEADER / TOPBAR -->
+
             <header
                 class="sticky top-0 z-20 h-16 bg-white border-b border-gray-200 px-4 sm:px-6 flex items-center justify-between">
                 <div class="flex items-center gap-3">
@@ -134,11 +130,11 @@ const esRutaActual = (ruta) => {
                     </button>
 
                     <span class="text-sm font-medium text-gray-500 hidden sm:inline">
-                        Panel de Administración — Gestor de Gastos
+                        Gestor de Gastos
                     </span>
                 </div>
 
-                <!-- Enlaces de usuario / ingreso y salida -->
+
                 <div class="relative flex items-center gap-3">
                     <template v-if="user">
                         <button type="button" @click="menuUsuarioAbierto = !menuUsuarioAbierto"
@@ -159,7 +155,7 @@ const esRutaActual = (ruta) => {
                             </svg>
                         </button>
 
-                        <!-- Menú desplegable de usuario -->
+
                         <div v-if="menuUsuarioAbierto"
                             class="absolute right-0 top-12 w-56 rounded-xl bg-white border border-gray-200 shadow-lg py-2 z-50">
                             <div class="px-4 py-2 border-b border-gray-100">
@@ -186,9 +182,9 @@ const esRutaActual = (ruta) => {
                 </div>
             </header>
 
-            <!-- ÁREA DE CONTENIDO -->
+
             <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-                <!-- Mensajes flash -->
+
                 <div v-if="flash.success"
                     class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
                     {{ flash.success }}
