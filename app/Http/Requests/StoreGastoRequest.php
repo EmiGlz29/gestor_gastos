@@ -29,7 +29,7 @@ class StoreGastoRequest extends FormRequest
             'monto' => ['required', 'numeric', 'gt:0', 'decimal:0,2'],
             'categorias' => ['required', 'array'],
             'categorias.*' => ['integer', 'exists:categorias,id'],
-            'imagen' => ['nullable', 'file', 'mimes:jpeg,png,jpg,gif'],
+            'imagen' => ['nullable', 'file', 'mimes:jpeg,png,jpg,gif', 'max:10240'],
         ];
     }
 
@@ -53,6 +53,7 @@ class StoreGastoRequest extends FormRequest
             'categorias.*.exists'    => 'La categoría seleccionada no existe.',
             'imagen.file'            => 'La imagen debe ser un archivo válido.',
             'imagen.mimes'           => 'La imagen debe ser JPEG, PNG, JPG o GIF.',
+            'imagen.max'              => 'La imagen no debe superar los 10 MB.',
         ];
     }
 }
