@@ -19,7 +19,7 @@
 
         <div class="mb-4">
             <label class="block mb-1">Fecha:</label>
-            <input type="date" name="fecha" value="{{ old('fecha', $gasto->fecha) }}" class="w-full border p-2 rounded">
+            <input type="date" name="fecha" value="{{ old('fecha', $gasto->fecha->format('Y-m-d')) }}" class="w-full border p-2 rounded">
         </div>
 
         <div class="mb-4">

@@ -26,10 +26,10 @@ class StoreGastoRequest extends FormRequest
             'fecha' => ['required', 'date'],
             'descripcion' => ['required', 'string', 'max:255'],
             'forma_de_pago' => ['required', 'in:efectivo,credito,debito'],
-            'monto' => ['required', 'numeric', 'gt:0', 'decimal:0,2'],
-            'categorias' => ['required', 'array'],
-            'categorias.*' => ['integer', 'exists:categorias,id'],
-            'imagen' => ['nullable', 'file', 'mimes:jpeg,png,jpg,gif', 'max:10240'],
+            'monto' => ['required', 'numeric', 'gt:0', 'decimal:0,2', 'max:99999999.99'],
+            'categorias' => ['required', 'array', 'min:1'],
+            'categorias.*' => ['integer', 'distinct', 'exists:categorias,id'],
+            'imagen' => ['nullable', 'image', 'mimes:jpg,jpeg,png,gif,webp', 'max:10240'],
         ];
     }
 

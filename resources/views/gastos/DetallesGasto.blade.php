@@ -6,7 +6,7 @@
     <h1 class="text-2xl font-bold mb-4">Detalle del Gasto</h1>
 
     <div class="bg-white p-6 border rounded max-w-lg">
-        <p class="mb-2"><strong>Fecha:</strong> {{ $gasto->fecha }}</p>
+        <p class="mb-2"><strong>Fecha:</strong> {{ $gasto->fecha->format('d/m/Y') }}</p>
         <p class="mb-2"><strong>Descripción:</strong> {{ $gasto->descripcion }}</p>
         <p class="mb-2"><strong>Monto:</strong> ${{ number_format($gasto->monto, 2) }}</p>
         <p class="mb-2"><strong>Forma de pago:</strong> {{ $gasto->forma_de_pago }}</p>

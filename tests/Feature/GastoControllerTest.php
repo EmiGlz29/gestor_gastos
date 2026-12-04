@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 test('Un usuario es redirigido al login si intenta entrar a gastos', function () {
-    $response = $this->post('/gastos');
-    $response->assertRedirect('/login');
+    $this->get('/gastos')->assertRedirect('/login');
+    $this->post('/gastos')->assertRedirect('/login');
 });
 
 test('El usuario autenticado puede acceder a los gastos', function(){
@@ -75,7 +75,6 @@ test('El usuario puede ver los detalles de un gasto', function(){
         'descripcion' => 'Gasto de entretenimiento',
         'monto' => 100,
         'forma_de_pago' => 'efectivo',
-        'categorias' => ['Entretenimiento'],
         'imagen' => 'gasto.jpg'
     ]);
     $response = $this->actingAs($user)->get("/gastos/{$gasto->id}");
@@ -150,7 +149,6 @@ test('El usuario no puede ver, editar o eliminar un gasto de otro usuario', func
         'descripcion' => 'Gasto de entretenimiento',
         'monto' => 100,
         'forma_de_pago' => 'efectivo',
-        'categorias' => [$categoria->id],
     ]);
     $response = $this->actingAs($user)->get("/gastos/{$gasto->id}")->assertStatus(403);
 

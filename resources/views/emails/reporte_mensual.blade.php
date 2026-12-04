@@ -23,7 +23,7 @@
             <tbody>
                 @foreach ($gastos as $gasto)
                     <tr>
-                        <td>{{ $gasto->fecha }}</td>
+                        <td>{{ $gasto->fecha->format('d/m/Y') }}</td>
                         <td>{{ $gasto->descripcion }}</td>
                         <td>{{ $gasto->forma_de_pago }}</td>
                         <td>${{ number_format($gasto->monto, 2) }}</td>

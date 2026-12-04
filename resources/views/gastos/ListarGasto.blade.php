@@ -40,7 +40,7 @@
             <tbody>
                 @foreach ($gastos as $gasto)
                     <tr class="border-b">
-                        <td class="p-3">{{ $gasto->fecha }}</td>
+                        <td class="p-3">{{ $gasto->fecha->format('d/m/Y') }}</td>
                         <td class="p-3">{{ $gasto->descripcion }}</td>
                         <td class="p-3">
                             @foreach ($gasto->categorias as $categoria)
